@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Waste Management Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js for dashboard graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                ♻️ Smart Waste
+            </div>
+
+            <nav>
+                <a href="#overview" class="active">🏠 Dashboard</a>
+                <a href="#bins">🗑️ Bin Monitoring</a>
+                <a href="#analytics">📊 Analytics</a>
+                <a href="#alerts">🔔 Alerts</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>IoT Based Project</p>
+                <small>Smart Waste Management</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Smart Waste Management</h1>
+                    <p>Monitor and manage your waste bins intelligently.</p>
+                </div>
+
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span id="connectionStatus">Connecting...</span>
+                </div>
+
+            </header>
+
+
+            <!-- Overview -->
+            <section id="overview">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="summary-cards">
+
+                    <div class="card">
+                        <p>Total Bins</p>
+                        <h2 id="totalBins">3</h2>
+                    </div>
+
+                    <div class="card">
+                        <p>Active Bins</p>
+                        <h2 id="activeBins">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <p>Bins Requiring Collection</p>
+                        <h2 id="collectionBins">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <p>Average Waste Level</p>
+                        <h2 id="averageLevel">0%</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Bin Monitoring -->
+            <section id="bins">
+
+                <h2>Bin Monitoring</h2>
+
+                <div class="bin-container">
+
+                    <!-- Bin 1 -->
+                    <div class="bin-card">
+
+                        <h3>🗑️ Bin 1</h3>
+                        <p class="bin-description">Main Smart Bin</p>
+
+                        <p>Waste Level</p>
+
+                        <div class="progress-bar">
+                            <div id="bin1Progress" class="progress"></div>
+                        </div>
+
+                        <h2 id="bin1Level">0%</h2>
+
+                        <div class="sensor-details">
+                            <p>Weight: <span id="bin1Weight">-- kg</span></p>
+                            <p>Temperature: <span id="bin1Temp">-- °C</span></p>
+                            <p>Humidity: <span id="bin1Humidity">-- %</span></p>
+                            <p>Gas: <span id="bin1Gas">--</span></p>
+                            <p>Moisture: <span id="bin1Moisture">-- %</span></p>
+                        </div>
+
+                        <p>Priority:
+                            <span id="bin1Priority" class="priority low">LOW</span>
+                        </p>
+
+                    </div>
+
+
+                    <!-- Bin 2 -->
+                    <div class="bin-card">
+
+                        <h3>🗑️ Bin 2</h3>
+                        <p class="bin-description">Secondary Bin</p>
+
+                        <p>Waste Level</p>
+
+                        <div class="progress-bar">
+                            <div id="bin2Progress" class="progress"></div>
+                        </div>
+
+                        <h2 id="bin2Level">0%</h2>
+
+                        <div class="sensor-details">
+                            <p>Monitoring: Software Simulation</p>
+                        </div>
+
+                        <p>Priority:
+                            <span id="bin2Priority" class="priority low">LOW</span>
+                        </p>
+
+                    </div>
+
+
+                    <!-- Bin 3 -->
+                    <div class="bin-card">
+
+                        <h3>🗑️ Bin 3</h3>
+                        <p class="bin-description">Third Bin</p>
+
+                        <p>Waste Level</p>
+
+                        <div class="progress-bar">
+                            <div id="bin3Progress" class="progress"></div>
+                        </div>
+
+                        <h2 id="bin3Level">0%</h2>
+
+                        <div class="sensor-details">
+                            <p>Monitoring: Software Simulation</p>
+                        </div>
+
+                        <p>Priority:
+                            <span id="bin3Priority" class="priority low">LOW</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Predictions -->
+            <section id="predictions">
+
+    <h2>Predictive Waste Collection Analytics</h2>
+
+    <div class="bin-container">
+
+        <div class="card prediction-card">
+            <h3>🗑️ Bin 1</h3>
+            <p>Filling Rate</p>
+            <h2 id="bin1FillRate">Calculating...</h2>
+
+            <p>Estimated Time to Full</p>
+            <h2 id="bin1TimeFull">Calculating...</h2>
+        </div>
+
+        <div class="card prediction-card">
+            <h3>🗑️ Bin 2</h3>
+            <p>Filling Rate</p>
+            <h2 id="bin2FillRate">Calculating...</h2>
+
+            <p>Estimated Time to Full</p>
+            <h2 id="bin2TimeFull">Calculating...</h2>
+        </div>
+
+        <div class="card prediction-card">
+            <h3>🗑️ Bin 3</h3>
+            <p>Filling Rate</p>
+            <h2 id="bin3FillRate">Calculating...</h2>
+
+            <p>Estimated Time to Full</p>
+            <h2 id="bin3TimeFull">Calculating...</h2>
+        </div>
+
+    </div>
+
+    <div class="collection-recommendation">
+
+        <h3>🚛 Collection Recommendation</h3>
+
+        <div id="collectionRecommendation">
+            Collecting sensor data...
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- Analytics -->
+            <section id="analytics">
+
+    <h2>Analytics & Statistics</h2>
+
+    <div class="chart-container">
+
+        <canvas id="wasteChart"></canvas>
+
+    </div>
+
+    <p class="chart-description">
+        Live historical waste-level monitoring of all three bins.
+        Graph updates automatically every 3 seconds.
+    </p>
+
+</section>
+
+
+            <!-- Alerts -->
+            <section id="alerts">
+
+                <h2>System Alerts</h2>
+
+                <div class="alert-box" id="alertBox">
+                    <p>No alerts to display.</p>
+                </div>
+
+            </section>
+            <!-- SENSOR HEALTH MONITORING -->
+
+<section id="sensor-health">
+
+    <h2>Sensor Health Monitoring</h2>
+
+    <div class="summary-cards">
+
+        <div class="card">
+
+            <h3>Ultrasonic Sensor</h3>
+
+            <p>Bin 1 Distance Sensor</p>
+
+            <h2 id="ultrasonicStatus" class="health-normal">
+                CHECKING...
+            </h2>
+
+            <p>
+                Fault Code:
+                <span id="faultCode">--</span>
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Overall System Health</h3>
+
+            <h2 id="systemHealth" class="health-normal">
+                CHECKING...
+            </h2>
+
+            <p>Live Sensor Monitoring</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- Footer -->
+            <footer>
+                <p>Smart Waste Management System | IoT Project</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,496 @@
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8f6;
+    color: #263b35;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #174c3c;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: #d8eee4;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #28795e;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 13px;
+    color: #b8d9ca;
+    line-height: 1.8;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    width: calc(100% - 250px);
+}
+
+/* Header */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.topbar h1 {
+    font-size: 25px;
+    color: #174c3c;
+}
+
+.topbar p {
+    margin-top: 7px;
+    color: #82938b;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-dot {
+    height: 11px;
+    width: 11px;
+    background: orange;
+    border-radius: 50%;
+}
+
+/* Section Headings */
+section {
+    margin-bottom: 40px;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    color: #174c3c;
+    font-size: 21px;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    border-left: 5px solid #36a477;
+}
+
+.card p {
+    color: #82938b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #174c3c;
+    font-size: 27px;
+    margin: 0;
+}
+
+/* Bin Cards */
+.bin-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.bin-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.bin-card:hover {
+    transform: translateY(-5px);
+}
+
+.bin-card h3 {
+    color: #174c3c;
+    margin-bottom: 7px;
+    font-size: 19px;
+}
+
+.bin-description {
+    color: #91a198;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.bin-card > p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e6eee9;
+    border-radius: 20px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #36a477;
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+/* Bin Level */
+.bin-card h2 {
+    color: #174c3c;
+    margin-bottom: 20px;
+}
+
+/* Sensor Details */
+.sensor-details {
+    background: #f6faf7;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 2;
+    font-size: 13px;
+    color: #62756c;
+}
+
+/* Priority Badges */
+.priority {
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.priority.low {
+    background: #d9f5e5;
+    color: #16834d;
+}
+
+.priority.medium {
+    background: #fff0cf;
+    color: #bd7900;
+}
+
+.priority.high {
+    background: #ffe0e0;
+    color: #d32f2f;
+}
+
+/* Chart */
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 350px;
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+.chart-description {
+
+    color: #718096;
+
+    font-size: 13px;
+
+    margin-top: 12px;
+
+}
+
+/* Alerts */
+.alert-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    color: #62756c;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #91a198;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bin-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .bin-container,
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* =================================
+   SMART ALERT MANAGEMENT
+================================= */
+
+.alert-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.alert-card {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    border-left: 5px solid;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+
+    transition: transform 0.2s ease;
+
+}
+
+.alert-card:hover {
+    transform: translateY(-3px);
+}
+
+.alert-icon {
+    font-size: 28px;
+}
+
+.alert-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.alert-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Normal */
+
+.alert-card.success {
+    border-color: #16a34a;
+    background: #f0fdf4;
+}
+
+/* Warning */
+
+.alert-card.warning {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+/* Critical */
+
+.alert-card.critical {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+/* =================================
+   PREDICTIVE ANALYTICS
+================================= */
+
+.prediction-card {
+    min-width: 200px;
+    border-left: 5px solid #36a477;
+}
+
+.prediction-card h3 {
+    color: #205744;
+    margin-bottom: 20px;
+}
+
+.prediction-card h2 {
+    color: #36a477;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.collection-recommendation {
+
+    background: white;
+
+    padding: 22px;
+
+    margin-top: 25px;
+
+    border-radius: 14px;
+
+    border-left: 5px solid #f59e0b;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+.collection-recommendation h3 {
+    color: #205744;
+}
+
+.collection-recommendation p {
+    padding: 10px;
+
+    background: #f0fdf4;
+
+    border-radius: 8px;
+
+    margin-bottom: 10px;
+
+}
+/* =================================
+   SENSOR HEALTH MONITORING
+================================= */
+
+.health-normal {
+
+    color: #16a34a !important;
+
+    font-size: 20px;
+
+}
+
+.health-fault {
+
+    color: #dc2626 !important;
+
+    font-size: 20px;
+
+}
+
+#sensor-health .card {
+
+    border-left: 5px solid #36a477;
+
+    padding: 22px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+
+}
+
+#sensor-health h3 {
+
+    color: #205744;
+
+    margin-bottom: 12px;
+
+}
